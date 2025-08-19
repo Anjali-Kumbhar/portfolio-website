@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Waste Reduction System</title>
+  <style>
+/* ===============================
+   Beauty Salon Project Styles
+   Based on portfolio theme
+================================= */
+:root {
+  --bg:#0f1724; 
+  --card:#0b1220; 
+  --muted:#94a3b8; 
+  --accent-1:#7c5cff; 
+  --accent-2:#00d4ff; 
+  --glass: rgba(255,255,255,0.04);
+  --glass-2: rgba(255,255,255,0.02);
+  --radius-md:12px;
+  --radius-lg:18px;
+}
+
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(180deg,#020617 0%, #071229 100%);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+
+.container {
+  max-width:1100px;
+  margin:0 auto;
+  padding:24px;
+}
+
+/* Headings */
+h1,h2 {
+  text-align:center;
+  margin-bottom:24px;
+  background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  font-weight:700;
+}
+h1 {font-size:clamp(1.8rem,3vw,2.4rem);}
+h2 {font-size:clamp(1.4rem,2.5vw,2rem);margin-top:40px;}
+
+/* Gallery */
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:18px;
+  margin-bottom:32px;
+  padding:0 20px;
+}
+.gallery-grid img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:var(--radius-lg);
+  background:var(--glass);
+  box-shadow:0 12px 30px rgba(2,6,23,0.6);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.gallery-grid img:hover {
+  transform:scale(1.05);
+  box-shadow:0 18px 40px rgba(2,6,23,0.7);
+}
+
+/* Description */
+.description {
+  background:var(--card);
+  padding:28px;
+  border-radius:var(--radius-lg);
+  margin:40px auto;
+  max-width:900px;
+  color:var(--muted);
+  box-shadow:0 16px 40px rgba(2,6,23,0.6);
+  text-align:center;
+}
+.description p {
+  margin-bottom:20px;
+  font-size:1rem;
+  line-height:1.6;
+}
+
+/* Button */
+#videoBtn {
+  padding:12px 24px;
+  background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  border:none;
+  border-radius:var(--radius-md);
+  font-weight:700;
+  color:#041022;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+#videoBtn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(0,0,0,0.4);
+}
+
+/* Video Popup */
+.popup {
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.75);
+  z-index:1000;
+}
+.popup-content {
+  position:relative;
+  background:var(--card);
+  padding:12px;
+  border-radius:var(--radius-lg);
+  max-width:800px;
+  width:90%;
+  box-shadow:0 20px 45px rgba(0,0,0,0.6);
+}
+.popup-content video {
+  width:100%;
+  height:auto;
+  border-radius:var(--radius-md);
+  border:none;
+}
+.close {
+  position:absolute;
+  top:10px;
+  right:14px;
+  font-size:28px;
+  color:#fff;
+  cursor:pointer;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Project Title -->
+  <header class="project-header">
+    <h1>Food Waste Reduction System</h1>
+  </header>
+
+  <!-- Gallery Section -->
+  <section class="gallery">
+    <div class="gallery-grid">
+      <img src="images/Food1.jpeg" alt="Salon Project Screenshot 1">
+      <img src="images/Food2.jpeg" alt="Salon Project Screenshot 2">
+      <img src="images/Food3.jpeg" alt="Salon Project Screenshot 3">
+      <img src="images/Food4.jpeg" alt="Salon Project Screenshot 4">
+      <img src="images/Food5.jpeg" alt="Salon Project Screenshot 5">
+      <img src="images/Food6.jpeg" alt="Salon Project Screenshot 6">
+      <img src="images/Food7.jpeg" alt="Salon Project Screenshot 7">
+      <img src="images/Food8.jpeg" alt="Salon Project Screenshot 8">
+    </div>
+  </section>
+
+  <!-- Description Section -->
+  <section class="description">
+    <h2>About This Project</h2>
+    <p>
+      Overview:
+A web-based platform aimed at reducing food wastage by connecting sources of surplus food with individuals or organizations that need it.
+<br>
+<b>Key Features:</b>
+<br>
+<b>Food Donation:</b>
+
+Restaurants, hostels, events, and households can list surplus food items available for donation.
+<br>
+<b>
+Request & Collection:</b>
+
+NGOs, charitable organizations, or individuals can view available food and request items for collection.
+<br>
+<b> 
+Tracking & Management:</b>
+
+The system monitors surplus food availability and helps organize pickups efficiently.
+
+<br>
+<b>Sustainability & Social Impact:</b>
+
+Encourages responsible food usage.
+
+Reduces environmental impact caused by food wastage.
+
+Supports underprivileged communities by providing access to surplus food.
+
+<br>
+<b>Purpose:</b>
+To create a sustainable ecosystem that minimizes food waste, optimizes resource usage, and helps feed those in need while promoting environmental responsibility.
+    </p>
+    <!-- <button id="videoBtn">Watch Project Demo</button> -->
+  </section>
+
+  <!-- Video Popup -->
+  <!-- <div id="videoPopup" class="popup">
+    <div class="popup-content">
+      <span id="closePopup" class="close">&times;</span>
+      <video controls>
+        <source src="videos/beauty-salon-demo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div> -->
+
+  <script>
+    // Popup functionality
+    const popup = document.getElementById("videoPopup");
+    const btn = document.getElementById("videoBtn");
+    const close = document.getElementById("closePopup");
+
+    btn.onclick = function() {
+      popup.style.display = "flex";
+    }
+    close.onclick = function() {
+      popup.style.display = "none";
+    }
+    window.onclick = function(e) {
+      if (e.target == popup) {
+        popup.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
